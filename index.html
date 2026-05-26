@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romina Marcos · Academia Lash & Brows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400;600&family=Italiana&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --deep: #0d0d0d;
+    --card: #111111;
+    --gold: #c9a96e;
+    --gold-light: #e8c98a;
+    --pink-neon: #ff4d8d;
+    --pink-soft: #ffb3cd;
+    --pink-pale: #fff0f5;
+    --white: #ffffff;
+    --white-dim: rgba(255,255,255,0.07);
+    --white-mid: rgba(255,255,255,0.12);
+    --glass: rgba(255,255,255,0.04);
+    --border: rgba(201,169,110,0.2);
+    --border-pink: rgba(255,77,141,0.25);
+    --glow-pink: 0 0 40px rgba(255,77,141,0.3);
+    --glow-gold: 0 0 30px rgba(201,169,110,0.2);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.4s;
+  }
+  .nav-logo {
+    display: flex; flex-direction: column; gap: 1px;
+  }
+  .nav-logo span:first-child {
+    font-family: 'Italiana', serif;
+    font-size: 1.3rem; letter-spacing: 0.15em;
+    color: var(--white);
+  }
+  .nav-logo span:last-child {
+    font-size: 0.55rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: rgba(255,255,255,0.65);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.6rem 1.6rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover {
+    background: var(--gold); color: var(--black);
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1px; background: var(--gold); transition: all 0.3s; }
+
+  /* -- HERO -- */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-img {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-bg-img img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 30%;
+    filter: brightness(0.3) saturate(0.7);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(105deg, rgba(8,8,8,0.93) 0%, rgba(8,8,8,0.60) 55%, rgba(8,8,8,0.25) 100%),
+      radial-gradient(ellipse 60% 70% at 75% 50%, rgba(255,77,141,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(201,169,110,0.10) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 2;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2.5rem;
+    background: rgba(201,169,110,0.05);
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 400; line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+    display: block;
+  }
+  .hero p {
+    font-size: 0.85rem; line-height: 1.9;
+    color: rgba(255,255,255,0.6);
+    max-width: 480px; margin-bottom: 3rem;
+    letter-spacing: 0.05em;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-btns {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink-neon), #e0006f);
+    color: white; border: none;
+    padding: 1rem 2.2rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all 0.35s; position: relative; overflow: hidden;
+    box-shadow: 0 4px 25px rgba(255,77,141,0.35);
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 35px rgba(255,77,141,0.5); }
+  .btn-primary:hover::after { opacity: 1; }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    padding: 1rem 2.2rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all 0.35s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold); color: var(--gold);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #a07840);
+    color: var(--black); border: none;
+    padding: 1rem 2.2rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all 0.35s;
+    box-shadow: 0 4px 20px rgba(201,169,110,0.3);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,169,110,0.5); }
+
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 3rem;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .mini-badge {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--white-dim);
+  }
+  .mini-badge svg { width: 12px; height: 12px; fill: var(--gold); flex-shrink: 0; }
+
+  /* ── HERO SERVICES TEXT ── */
+  .hero-services-text {
+    margin-top: 1.8rem;
+    font-size: 0.75rem; line-height: 1.8;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.04em;
+    animation: fadeUp 0.8s 0.75s ease both;
+  }
+  .hero-services-text a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,77,141,0.4);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .hero-services-text a:hover {
+    color: var(--pink-neon);
+    border-color: var(--pink-neon);
+  }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-frame {
+    position: relative; width: 420px; height: 560px;
+  }
+  .hero-frame-border {
+    position: absolute; inset: 0;
+    border: 1px solid var(--border);
+    animation: fadeIn 1s 0.5s ease both;
+  }
+  .hero-frame-inner {
+    position: absolute; inset: 12px;
+    background: linear-gradient(160deg, #1a0a12, #0d0d0d 40%, #0a0a1a);
+    overflow: hidden;
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    position: relative; overflow: hidden;
+  }
+  .hero-img-placeholder img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    filter: brightness(0.88) contrast(1.05) saturate(1.1);
+    transition: transform 8s ease;
+  }
+  .hero-img-placeholder:hover img { transform: scale(1.04); }
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 40%,
+      rgba(8,8,8,0.7) 100%
+    );
+  }
+  .hero-portrait-icon {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: radial-gradient(circle, rgba(255,77,141,0.2), rgba(201,169,110,0.1));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Italiana', serif; font-size: 3rem;
+    color: var(--gold); letter-spacing: 0.05em;
+  }
+  .hero-portrait-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic;
+    color: rgba(255,255,255,0.5); letter-spacing: 0.1em;
+  }
+  .corner-deco {
+    position: absolute; width: 20px; height: 20px;
+    border-color: var(--gold); border-style: solid;
+  }
+  .corner-deco.tl { top: 4px; left: 4px; border-width: 1px 0 0 1px; }
+  .corner-deco.tr { top: 4px; right: 4px; border-width: 1px 1px 0 0; }
+  .corner-deco.bl { bottom: 4px; left: 4px; border-width: 0 0 1px 1px; }
+  .corner-deco.br { bottom: 4px; right: 4px; border-width: 0 1px 1px 0; }
+
+  .hero-stat-card {
+    position: absolute;
+    background: rgba(13,13,13,0.95);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.4rem;
+  }
+  .hero-stat-card.left { left: -60px; bottom: 160px; }
+  .hero-stat-card.right { right: -40px; top: 100px; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-top: 3px;
+  }
+
+  .floating-tag {
+    position: absolute;
+    background: linear-gradient(135deg, var(--pink-neon), #e0006f);
+    color: white; padding: 0.5rem 1rem;
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .floating-tag.bottom { bottom: -15px; right: 20px; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity:0; } to { opacity:1; }
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 7rem 4rem; position: relative; }
+  .section-label {
+    font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400; line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  /* ── SOBRE ROMINA ── */
+  .about {
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-bg-img {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .about-bg-img img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    filter: brightness(0.25) saturate(0.6);
+  }
+  .about-bg-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(105deg, rgba(13,13,13,0.92) 0%, rgba(13,13,13,0.65) 55%, rgba(13,13,13,0.85) 100%),
+      radial-gradient(ellipse 60% 70% at 80% 50%, rgba(255,77,141,0.08) 0%, transparent 70%);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 6rem; align-items: center; max-width: 1100px; margin: 0 auto;
+    position: relative; z-index: 2;
+  }
+  .about-photo {
+    position: relative;
+  }
+  .about-photo-frame {
+    width: 100%; aspect-ratio: 3/4;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+    position: relative; overflow: hidden;
+  }
+  .about-photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    transition: transform 6s ease;
+    filter: brightness(0.95) contrast(1.05);
+  }
+  .about-photo-frame:hover img { transform: scale(1.04); }
+  .about-photo-frame::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 60%,
+      rgba(13,13,13,0.5) 100%
+    );
+    pointer-events: none;
+  }
+  .about-photo-deco {
+    position: absolute; bottom: -15px; left: -15px;
+    width: 80px; height: 80px;
+    border: 1px solid var(--border-pink);
+    background: rgba(255,77,141,0.05);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--pink-neon); text-align: center; padding: 0.5rem;
+  }
+  .credentials {
+    list-style: none; margin-top: 2rem;
+  }
+  .credentials li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.8rem; line-height: 1.6;
+    color: rgba(255,255,255,0.7); letter-spacing: 0.03em;
+  }
+  .credentials li::before {
+    content: '◆';
+    color: var(--gold); font-size: 0.5rem; margin-top: 0.35rem; flex-shrink: 0;
+  }
+  .about-quote {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border-left: 2px solid var(--pink-neon);
+    background: rgba(255,77,141,0.04);
+  }
+  .about-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: rgba(255,255,255,0.8); line-height: 1.7;
+  }
+
+  /* ── CURSOS ── */
+  .courses { overflow: hidden; }
+  #cursos { position: relative; overflow: hidden; }
+  .courses-header {
+    max-width: 600px; margin: 0 auto 5rem; text-align: center;
+  }
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    max-width: 1200px; margin: 0 auto;
+  }
+  .course-card {
+    background: var(--card);
+    padding: 3rem 2.5rem;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+    display: flex; flex-direction: column;
+  }
+  .course-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .course-card:hover::before { transform: scaleX(1); }
+  .course-card:hover { background: #151515; }
+  .course-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300;
+    color: rgba(255,255,255,0.04); position: absolute;
+    top: 1.5rem; right: 2rem; line-height: 1;
+    pointer-events: none; transition: color 0.4s;
+  }
+  .course-card:hover .course-num { color: rgba(201,169,110,0.08); }
+  .course-tag {
+    font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--pink-neon); margin-bottom: 1.2rem;
+  }
+  .course-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; line-height: 1.2; margin-bottom: 0.5rem;
+  }
+  .course-meta {
+    display: flex; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+  }
+  .course-meta span {
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .course-meta span::before { content: '—'; color: var(--gold); }
+  .course-desc {
+    font-size: 0.78rem; line-height: 1.8;
+    color: rgba(255,255,255,0.5); margin-bottom: 2rem;
+  }
+  .course-includes {
+    list-style: none; margin-bottom: 2rem; flex: 1;
+  }
+  .course-includes li {
+    font-size: 0.72rem; padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.6);
+    display: flex; align-items: center; gap: 0.6rem;
+    letter-spacing: 0.03em;
+  }
+  .course-includes li::before {
+    content: '✦'; color: var(--gold); font-size: 0.45rem; flex-shrink: 0;
+  }
+  .cert-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,169,110,0.08);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.9rem; margin-bottom: 1.5rem;
+    font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .course-detail-row {
+    display: flex; flex-wrap: wrap; gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .course-detail-item {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.63rem; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 0.3rem 0.7rem;
+  }
+  .course-detail-item span { color: var(--gold); font-size: 0.7rem; }
+  .course-open-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(255,77,141,0.1);
+    border: 1px solid var(--border-pink);
+    padding: 0.3rem 0.8rem; margin-bottom: 1.2rem;
+    font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--pink-neon);
+  }
+  .course-open-badge::before {
+    content: ''; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--pink-neon);
+    box-shadow: 0 0 6px var(--pink-neon);
+    animation: pulse 2s infinite;
+  }
+  .course-programa-title {
+    font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin: 1.2rem 0 0.6rem; opacity: 0.7;
+  }
+  .course-card.featured {
+    background: linear-gradient(160deg, #160a0f, #0d0d14);
+    border: 1px solid var(--border-pink);
+  }
+  .course-card.featured::after {
+    content: 'DESTACADO';
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--pink-neon);
+    color: white; padding: 0.3rem 0.7rem;
+    font-size: 0.5rem; letter-spacing: 0.2em;
+  }
+
+  /* ── SECTION BG IMAGE (reutilizable) ── */
+  .section-bg-img {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .section-bg-img img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    filter: brightness(0.18) saturate(0.5);
+  }
+  .section-bg-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.70) 50%, rgba(8,8,8,0.88) 100%);
+  }
+  .section-inner-z { position: relative; z-index: 2; }
+
+  /* ── PROCESO ── */
+  .process { background: var(--deep); position: relative; overflow: hidden; }
+  .process-inner { max-width: 900px; margin: 0 auto; }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative; margin-top: 4rem;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 30px; left: 12.5%; right: 12.5%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold), var(--gold), transparent);
+    opacity: 0.3;
+  }
+  .step {
+    text-align: center; padding: 0 1.5rem;
+  }
+  .step-circle {
+    width: 60px; height: 60px; border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--gold);
+    position: relative; z-index: 1;
+    transition: all 0.3s;
+  }
+  .step:hover .step-circle {
+    background: rgba(201,169,110,0.15);
+    box-shadow: var(--glow-gold);
+    border-color: var(--gold);
+  }
+  .step-title {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.7rem; color: rgba(255,255,255,0.9);
+  }
+  .step-desc {
+    font-size: 0.72rem; line-height: 1.7;
+    color: rgba(255,255,255,0.4);
+  }
+  .process-cta {
+    text-align: center; margin-top: 4rem;
+  }
+
+  /* ── TURNOS PREMIUM ── */
+  .turnos-header { text-align: center; max-width: 600px; margin: 0 auto 5rem; }
+  .booking-layout {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 340px 1fr;
+    gap: 1.5px; background: var(--border);
+  }
+  /* Service selector */
+  .booking-services {
+    background: var(--card);
+  }
+  .booking-services-title {
+    padding: 1.8rem 2rem;
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .service-option {
+    padding: 1.6rem 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer; transition: all 0.25s;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 1.2rem;
+  }
+  .service-option::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--pink-neon);
+    transform: scaleY(0); transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+  .service-option:hover { background: rgba(255,255,255,0.02); }
+  .service-option:hover::before { transform: scaleY(1); }
+  .service-option.active { background: rgba(255,77,141,0.05); }
+  .service-option.active::before { transform: scaleY(1); }
+  .service-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: all 0.3s;
+  }
+  .service-option.active .service-icon,
+  .service-option:hover .service-icon {
+    border-color: var(--border-pink);
+    background: rgba(255,77,141,0.08);
+  }
+  .service-info-left h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; margin-bottom: 3px; line-height: 1.2;
+  }
+  .service-info-left p {
+    font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+  .service-duration {
+    margin-left: auto;
+    font-size: 0.6rem; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.25); white-space: nowrap;
+  }
+
+  /* Calendar panel */
+  .booking-panel {
+    background: #0e0e0e;
+    display: flex; flex-direction: column;
+  }
+  .booking-panel-header {
+    padding: 1.8rem 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .booking-panel-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+  }
+  .booking-panel-header span {
+    font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pink-neon);
+    border: 1px solid var(--border-pink);
+    padding: 0.3rem 0.8rem;
+  }
+  .booking-body { padding: 2rem 2.5rem; flex: 1; }
+
+  /* Calendar */
+  .cal-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .cal-month {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; letter-spacing: 0.05em;
+  }
+  .cal-arrow {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent; color: rgba(255,255,255,0.5);
+    cursor: pointer; font-size: 0.85rem;
+    transition: all 0.25s; display: flex; align-items: center; justify-content: center;
+  }
+  .cal-arrow:hover { border-color: var(--gold); color: var(--gold); }
+  .cal-weekdays {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 0.5rem;
+  }
+  .cal-weekday {
+    text-align: center; padding: 0.5rem 0;
+    font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+  .cal-days {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; cursor: pointer;
+    transition: all 0.2s; border: 1px solid transparent;
+    color: rgba(255,255,255,0.5);
+    position: relative;
+  }
+  .cal-day:hover:not(.disabled):not(.empty) {
+    border-color: rgba(255,77,141,0.3);
+    color: white; background: rgba(255,77,141,0.08);
+  }
+  .cal-day.available { color: rgba(255,255,255,0.8); }
+  .cal-day.available::after {
+    content: '';
+    position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--gold); opacity: 0.7;
+  }
+  .cal-day.selected {
+    background: var(--pink-neon) !important;
+    color: white !important; border-color: transparent !important;
+  }
+  .cal-day.selected::after { display: none; }
+  .cal-day.today { color: var(--gold); font-weight: 600; }
+  .cal-day.disabled { color: rgba(255,255,255,0.12); cursor: default; }
+  .cal-day.empty { cursor: default; }
+
+  /* Time slots */
+  .time-section { margin-top: 2rem; }
+  .time-section-title {
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .time-section-title::after {
+    content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.05);
+  }
+  .time-slots {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
+  }
+  .time-slot {
+    padding: 0.6rem 0.4rem; text-align: center;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: transparent; color: rgba(255,255,255,0.6);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.05em;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .time-slot:hover { border-color: var(--pink-neon); color: var(--pink-neon); background: rgba(255,77,141,0.06); }
+  .time-slot.selected { background: var(--pink-neon); color: white; border-color: var(--pink-neon); }
+  .time-slot.busy { color: rgba(255,255,255,0.18); cursor: not-allowed; text-decoration: line-through; }
+
+  /* Booking summary */
+  .booking-summary {
+    margin: 2rem 0;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .summary-item { display: flex; flex-direction: column; gap: 3px; }
+  .summary-label { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+  .summary-value { font-size: 0.8rem; color: rgba(255,255,255,0.8); }
+  .summary-value.highlight { color: var(--pink-neon); }
+
+  .booking-confirm-btn {
+    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .booking-note-inline {
+    font-size: 0.62rem; letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.2); line-height: 1.6;
+  }
+
+  @media(max-width: 768px) {
+    .booking-layout { grid-template-columns: 1fr; }
+    .time-slots { grid-template-columns: repeat(3, 1fr); }
+    .booking-summary { flex-direction: column; gap: 0.8rem; }
+  }
+
+  /* ── TESTIMONIOS ── */
+  .testimonios { background: var(--deep); position: relative; overflow: hidden; }
+  .testimonios-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .testi-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 2.5rem; position: relative;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: var(--border); }
+  .testi-stars {
+    display: flex; gap: 3px; margin-bottom: 1.2rem;
+  }
+  .testi-stars span { color: var(--gold); font-size: 0.75rem; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; line-height: 1.7; font-style: italic;
+    color: rgba(255,255,255,0.75); margin-bottom: 1.5rem;
+  }
+  .testi-divider { height: 1px; background: var(--border); margin-bottom: 1.2rem; }
+  .testi-author {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .testi-author strong { color: var(--gold); display: block; margin-bottom: 2px; }
+  .testi-quote-mark {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: rgba(255,255,255,0.03); line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ── FAQ ── */
+  .faq-inner { max-width: 800px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+  .faq-question {
+    width: 100%; background: transparent; border: none;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 0; cursor: pointer; text-align: left;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.8); transition: color 0.3s;
+  }
+  .faq-question:hover { color: var(--gold); }
+  .faq-icon {
+    width: 24px; height: 24px; border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    transition: all 0.3s; color: rgba(255,255,255,0.4);
+  }
+  .faq-item.open .faq-icon {
+    border-color: var(--gold); color: var(--gold); transform: rotate(45deg);
+  }
+  .faq-answer {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+  }
+  .faq-answer-inner {
+    padding: 0 0 1.5rem;
+    font-size: 0.8rem; line-height: 1.9;
+    color: rgba(255,255,255,0.5); letter-spacing: 0.03em;
+  }
+  .faq-item.open .faq-answer { max-height: 200px; }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    text-align: center;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(255,77,141,0.08), transparent 70%),
+      var(--deep);
+    padding: 8rem 4rem;
+  }
+  .cta-final .section-label { text-align: center; }
+  .cta-final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .cta-final h2 em { font-style: italic; color: var(--gold); }
+  .cta-final p {
+    font-size: 0.85rem; line-height: 1.9;
+    color: rgba(255,255,255,0.5); max-width: 500px; margin: 0 auto 3rem;
+  }
+  .cta-final-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 2rem;
+  }
+  .footer-logo span:first-child {
+    font-family: 'Italiana', serif; font-size: 1.2rem; letter-spacing: 0.15em;
+    display: block;
+  }
+  .footer-logo span:last-child {
+    font-size: 0.5rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .footer-links a {
+    text-decoration: none; font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.35);
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.6rem; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.2);
+  }
+  .ig-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    text-decoration: none; font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    transition: color 0.3s;
+    border: 1px solid rgba(255,255,255,0.08); padding: 0.5rem 1rem;
+  }
+  .ig-link:hover { color: var(--pink-neon); border-color: var(--border-pink); }
+
+  /* ── WA FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25d366; color: white;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none; transition: all 0.3s;
+    animation: floatPulse 3s infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.6); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+  @keyframes floatPulse {
+    0%,100%{ box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50%{ box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+  }
+
+  /* ── MOBILE ── */
+  @media(max-width: 768px) {
+    /* NAV */
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .nav-logo span:first-child { font-size: 1.1rem; }
+    .nav-logo span:last-child { font-size: 0.5rem; }
+
+    /* HERO */
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 6rem 1.2rem 3rem;
+      text-align: center;
+      gap: 0;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 9vw, 3rem); margin-bottom: 1rem; }
+    .hero p { font-size: 0.8rem; margin-bottom: 2rem; max-width: 100%; }
+    .hero-badge { font-size: 0.55rem; padding: 0.35rem 0.8rem; }
+    .hero-btns { justify-content: center; flex-direction: column; align-items: center; gap: 0.7rem; }
+    .hero-btns a { width: 100%; max-width: 300px; text-align: center; padding: 0.9rem 1.5rem; }
+    .hero-badges { justify-content: center; gap: 0.5rem; margin-top: 1.5rem; }
+    .mini-badge { font-size: 0.55rem; padding: 0.35rem 0.7rem; }
+    .hero-services-text { font-size: 0.72rem; margin-top: 1.2rem; }
+    .hero-services-text + a { width: 100%; max-width: 300px; text-align: center; display: block; margin: 0.8rem auto 0; }
+
+    /* HERO VISUAL — ocultar en mobile para no sobrecargar */
+    .hero-visual { display: none; }
+
+    /* SECTIONS */
+    section { padding: 4rem 1.2rem; }
+    .section-title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+
+    /* ABOUT */
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-photo-frame { aspect-ratio: 4/3; }
+    .about-photo-deco { display: none; }
+    .about-quote { padding: 1rem; }
+    .credentials li { font-size: 0.75rem; padding: 0.75rem 0; }
+
+    /* CURSOS */
+    .courses-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .courses-header { text-align: center; }
+    .course-card { padding: 1.5rem; }
+    .course-name { font-size: 1.2rem; }
+
+    /* PROCESO */
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .process-steps::before { display: none; }
+    .step-circle { width: 40px; height: 40px; font-size: 0.7rem; }
+
+    /* TURNOS */
+    .turnos-header { text-align: center; }
+    .booking-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+    .booking-services { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+
+    /* SERVICIOS */
+    .servicios-grid { grid-template-columns: 1fr; }
+
+    /* TESTIMONIOS */
+    .testimonios-grid { grid-template-columns: 1fr; }
+
+    /* CTA FINAL */
+    .cta-final { padding: 4rem 1.2rem; text-align: center; }
+    .cta-final h2 { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+    .cta-final .hero-btns { justify-content: center; }
+
+    /* FOOTER */
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.2rem; gap: 1.5rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .footer-copy { font-size: 0.55rem; }
+  }
+
+  @media(max-width: 400px) {
+    .hero h1 { font-size: 2rem; }
+    .process-steps { grid-template-columns: 1fr; }
+    .hero-btns a { max-width: 100%; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>Romina Marcos</span>
+    <span>Academia Lash &amp; Brows · Río Grande</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre Romina</a></li>
+    <li><a href="#cursos">Capacitaciones</a></li>
+    <li><a href="#turnos">Turnos</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+  </ul>
+  <a href="https://wa.me/5492964412687?text=Hola%20Romina%2C%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n" target="_blank" class="nav-cta">Contactar</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-img">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1779830530/lash_artist_ff7d7045-8521-4cd3-b59a-423174aae6f1_ibfmtq.webp" alt="" aria-hidden="true">
+  </div>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content" style="position:relative;z-index:3">
+    <div class="hero-badge">★ Academia certificada · Río Grande, Tierra del Fuego</div>
+    <h1>Convertite en<br>profesional<br><em>Lash &amp; Brows</em></h1>
+    <p>Capacitaciones presenciales diseñadas para que vivas de la belleza con técnica, respaldo y formación real.</p>
+    <div class="hero-btns">
+      <a href="#cursos" class="btn-primary">Ver capacitaciones</a>
+      <a href="https://wa.me/5492964412687?text=Hola%20Romina%2C%20quiero%20inscribirme%20en%20una%20capacitaci%C3%B3n" target="_blank" class="btn-gold">Inscribirme ahora</a>
+    </div>
+    <div class="hero-badges">
+      <div class="mini-badge"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Certificación oficial</div>
+      <div class="mini-badge"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Material incluido</div>
+      <div class="mini-badge"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Cupos limitados</div>
+      <div class="mini-badge"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Presencial</div>
+    </div>
+    <p class="hero-services-text">También ofrecemos servicios profesionales en: <a href="#turnos">extensiones de pestañas</a>, <a href="#turnos">lash lifting</a>, <a href="#turnos">perfilado</a> y <a href="#turnos">diseño de cejas</a>.</p>
+    <a href="#turnos" class="btn-primary" style="margin-top:1rem;display:inline-block;animation:fadeUp 0.8s 0.9s ease both;">Reservar turno</a>
+  </div>
+  <div class="hero-visual" style="position:relative;z-index:3">
+    <div class="hero-frame">
+      <div class="hero-frame-border"></div>
+      <div class="hero-frame-inner">
+        <div class="hero-img-placeholder">
+          <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1779830674/IMG_6904_jecjsf.jpg" alt="Extensión de pestañas profesional" loading="eager">
+          <div class="hero-img-overlay"></div>
+        </div>
+      </div>
+      <div class="corner-deco tl"></div>
+      <div class="corner-deco tr"></div>
+      <div class="corner-deco bl"></div>
+      <div class="corner-deco br"></div>
+      <div class="floating-tag bottom">Educadora matriculada</div>
+    </div>
+    <div class="hero-stat-card left">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Alumnas formadas</div>
+    </div>
+    <div class="hero-stat-card right">
+      <div class="stat-num">5★</div>
+      <div class="stat-label">Calificación</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE ROMINA -->
+<section class="about" id="about">
+  <div class="about-bg-img">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1779829687/IMG_6903_jbu9fg.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="about-bg-overlay"></div>
+  <div class="about-grid">
+    <div class="about-photo reveal">
+      <div class="about-photo-frame">
+        <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1779829687/IMG_6903_jbu9fg.jpg" alt="Romina Marcos - Educadora Lash & Brows" loading="lazy">
+      </div>
+      <div class="about-photo-deco">Trainer<br>Certificada</div>
+    </div>
+    <div>
+      <span class="section-label reveal">Sobre la Educadora</span>
+      <h2 class="section-title reveal"><em>Formación de élite</em><br>con quien más sabe</h2>
+      <div class="divider reveal"></div>
+      <p class="reveal" style="font-size:0.83rem;line-height:1.9;color:rgba(255,255,255,0.55);margin-bottom:2rem;">
+        Romina Marcos es la educadora lash &amp; brows de mayor trayectoria en Río Grande. Su formación combina el rigor técnico con la calidez de quien realmente quiere que sus alumnas crezcan y se profesionalicen.
+      </p>
+      <ul class="credentials">
+        <li class="reveal reveal-delay-1">Máster educadora matriculada Lash &amp; Brows</li>
+        <li class="reveal reveal-delay-2">Trainer profesional certificada</li>
+        <li class="reveal reveal-delay-3">Cosmetóloga / Cosmiatra</li>
+        <li class="reveal reveal-delay-4">Especialista en microblading y micropigmentación</li>
+        <li class="reveal" style="transition-delay:0.5s">Formación activa y presencial en Río Grande, TDF</li>
+      </ul>
+      <div class="about-quote reveal">
+        <p>"Mi misión es darte las herramientas para que salgas de cada capacitación lista para trabajar, cobrar lo que merecés y construir tu carrera con confianza."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPACITACIONES -->
+<section id="cursos">
+  <div class="section-bg-img">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1779831992/1-cuadro-ilustrativo-600x592_idpcw1.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="section-bg-overlay"></div>
+  <div class="section-inner-z">
+  <div class="courses-header reveal">
+    <span class="section-label">Capacitaciones</span>
+    <h2 class="section-title">Elegí tu <em>camino</em></h2>
+    <div class="divider" style="margin:1.5rem auto;"></div>
+    <p style="font-size:0.8rem;line-height:1.9;color:rgba(255,255,255,0.45);">Cursos diseñados para llevar tu nivel profesional al máximo, desde cero hasta técnicas de alto nivel.</p>
+  </div>
+  <div class="courses-grid">
+    <!-- Card 1 -->
+    <div class="course-card reveal">
+      <div class="course-num">01</div>
+      <div class="course-tag">Nivel inicial</div>
+      <div class="course-open-badge">Inscripciones abiertas</div>
+      <div class="course-name">Extensión de Pestañas<br>Pelo a Pelo</div>
+      <div class="course-detail-row">
+        <div class="course-detail-item"><span>📅</span> 4 clases de 2hs</div>
+        <div class="course-detail-item"><span>🗓</span> 1 vez por semana · 1 mes</div>
+        <div class="course-detail-item"><span>📍</span> Presencial</div>
+      </div>
+      <ul class="course-includes">
+        <li>Modalidad grupal o personalizada</li>
+        <li>Manual del curso incluido</li>
+        <li>Materiales incluidos</li>
+        <li>Con certificación oficial</li>
+        <li>Trainer: Romina Marcos</li>
+      </ul>
+      <div class="cert-badge">✦ Certificación incluida</div>
+      <a href="https://wa.me/5492964412687?text=Hola%20Romina%2C%20quiero%20inscribirme%20en%20el%20curso%20de%20Extensi%C3%B3n%20de%20Pesta%C3%B1as%20Pelo%20a%20Pelo" target="_blank" class="btn-primary" style="display:block;text-align:center;">Inscribirme por WhatsApp</a>
+    </div>
+    <!-- Card 2 -->
+    <div class="course-card featured reveal reveal-delay-1">
+      <div class="course-num">02</div>
+      <div class="course-tag">Nivel intermedio</div>
+      <div class="course-open-badge">Inscripciones abiertas Mayo</div>
+      <div class="course-name">Lash Lifting<br>&amp; Laminado Brows</div>
+      <div class="course-detail-row">
+        <div class="course-detail-item"><span>📅</span> 4 clases de 2hs</div>
+        <div class="course-detail-item"><span>📖</span> Manual digital</div>
+        <div class="course-detail-item"><span>📍</span> Presencial</div>
+      </div>
+      <ul class="course-includes">
+        <li>Curso grupal o personalizado</li>
+        <li>Manual digital incluido</li>
+        <li>Certificado oficial</li>
+        <li>Trainer: Romina Marcos</li>
+      </ul>
+      <div class="cert-badge">✦ Certificación incluida</div>
+      <a href="https://wa.me/5492964412687?text=Hola%20Romina%2C%20quiero%20inscribirme%20en%20el%20curso%20de%20Lash%20Lifting%20y%20Laminado%20Brows" target="_blank" class="btn-primary" style="display:block;text-align:center;">Inscribirme por WhatsApp</a>
+    </div>
+    <!-- Card 3 -->
+    <div class="course-card reveal reveal-delay-2">
+      <div class="course-num">03</div>
+      <div class="course-tag">Nivel avanzado</div>
+      <div class="course-open-badge">Inscripciones abiertas Mayo</div>
+      <div class="course-name">Curso<br>Máster Lash</div>
+      <div class="course-detail-row">
+        <div class="course-detail-item"><span>⏱</span> Duración 4 meses</div>
+        <div class="course-detail-item"><span>🗓</span> 1 vez por semana</div>
+        <div class="course-detail-item"><span>📍</span> Presencial</div>
+      </div>
+      <div class="course-programa-title">Programa</div>
+      <ul class="course-includes">
+        <li>Teoría y anatomía de la pestaña</li>
+        <li>Mapeo y diseño personalizado</li>
+        <li>Extensiones clásicas y volumen ruso</li>
+        <li>Volumen tecnológico y efectos especiales</li>
+        <li>Retención, aislamiento e higiene</li>
+        <li>Remoción correcta y cuidados posteriores</li>
+        <li>Productos, materiales y práctica profesional</li>
+        <li>Marketing para lashistas</li>
+      </ul>
+      <div class="course-programa-title">Incluye</div>
+      <ul class="course-includes" style="margin-bottom:1.5rem">
+        <li>Manual completo del curso</li>
+        <li>Materiales incluidos</li>
+        <li>Certificación avanzada</li>
+      </ul>
+      <div class="cert-badge">✦ Certificación avanzada</div>
+      <a href="https://wa.me/5492964412687?text=Hola%20Romina%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Curso%20M%C3%A1ster%20Lash" target="_blank" class="btn-primary" style="display:block;text-align:center;">Inscribirme por WhatsApp</a>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process">
+  <div class="section-bg-img">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1779831959/kit-de-lashista-que-debe-incluir-de-verdad-7849932_mhlgj2.webp" alt="" aria-hidden="true">
+  </div>
+  <div class="section-bg-overlay"></div>
+  <div class="section-inner-z">
+  <div class="process-inner">
+    <div style="text-align:center" class="reveal">
+      <span class="section-label">Cómo inscribirse</span>
+      <h2 class="section-title">Simple. <em>Rápido.</em> Sin vueltas.</h2>
+      <div class="divider" style="margin:1.5rem auto;"></div>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-circle">01</div>
+        <div class="step-title">Elegí tu capacitación</div>
+        <div class="step-desc">Revisá los cursos disponibles y decidí cuál es el que necesitás según tu nivel.</div>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-circle">02</div>
+        <div class="step-title">Reservá tu cupo</div>
+        <div class="step-desc">Los lugares son limitados. Asegurá el tuyo contactándonos por WhatsApp.</div>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-circle">03</div>
+        <div class="step-title">Coordiná el pago</div>
+        <div class="step-desc">Acordamos la seña y las formas de pago disponibles para vos.</div>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-circle">04</div>
+        <div class="step-title">Recibí confirmación</div>
+        <div class="step-desc">Te enviamos toda la info de fecha, horario y qué traer al curso.</div>
+      </div>
+    </div>
+    <div class="process-cta reveal">
+      <a href="https://wa.me/5492964412687?text=Hola%20Romina%2C%20quiero%20reservar%20mi%20lugar%20en%20una%20capacitaci%C3%B3n" target="_blank" class="btn-primary">Reservar mi lugar ahora →</a>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- TURNOS -->
+<section id="turnos" style="position:relative;overflow:hidden;">
+  <div class="section-bg-img">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1779832153/f71aa3ec-b6fa-4218-b6e3-5f63fc0becbf-Lashista-AU-NewSouthWales-Lavington-Fresha_of5to2.avif" alt="" aria-hidden="true">
+  </div>
+  <div class="section-bg-overlay"></div>
+  <div class="section-inner-z">
+  <div class="turnos-header reveal">
+    <span class="section-label">Servicios profesionales</span>
+    <h2 class="section-title">Reservá tu turno<br><em>Lash &amp; Brows</em></h2>
+    <div class="divider" style="margin:1.5rem auto;"></div>
+    <p style="font-size:0.8rem;line-height:1.9;color:rgba(255,255,255,0.45);">Servicio premium en Río Grande. Elegí el servicio, seleccioná el día y horario, y reservá directo por WhatsApp.</p>
+  </div>
+
+  <div class="booking-layout reveal">
+    <!-- Selector de servicios -->
+    <div class="booking-services">
+      <div class="booking-services-title">Seleccioná un servicio</div>
+      <div class="service-option active" onclick="selectService(this, 'Extensiones de pestañas', '120 min')">
+        <div class="service-icon">✦</div>
+        <div class="service-info-left">
+          <h4>Extensiones</h4>
+          <p>Pelo a pelo · Volumen · Mega</p>
+        </div>
+        <span class="service-duration">120 min</span>
+      </div>
+      <div class="service-option" onclick="selectService(this, 'Lash Lifting', '90 min')">
+        <div class="service-icon">◈</div>
+        <div class="service-info-left">
+          <h4>Lash Lifting</h4>
+          <p>Rizadas · Tinte · Keratina</p>
+        </div>
+        <span class="service-duration">90 min</span>
+      </div>
+      <div class="service-option" onclick="selectService(this, 'Perfilado de cejas', '45 min')">
+        <div class="service-icon">◇</div>
+        <div class="service-info-left">
+          <h4>Perfilado de Cejas</h4>
+          <p>Diseño · Cera · Hilo</p>
+        </div>
+        <span class="service-duration">45 min</span>
+      </div>
+      <div class="service-option" onclick="selectService(this, 'Diseño de cejas', '60 min')">
+        <div class="service-icon">◉</div>
+        <div class="service-info-left">
+          <h4>Diseño de Cejas</h4>
+          <p>Tinte · Laminado · Completo</p>
+        </div>
+        <span class="service-duration">60 min</span>
+      </div>
+    </div>
+
+    <!-- Panel derecho: calendario + horarios -->
+    <div class="booking-panel">
+      <div class="booking-panel-header">
+        <h3 id="panelServiceName">Extensiones de pestañas</h3>
+        <span id="panelDuration">120 min</span>
+      </div>
+      <div class="booking-body">
+        <!-- Calendario -->
+        <div class="cal-nav">
+          <button class="cal-arrow" onclick="prevMonth()">‹</button>
+          <div class="cal-month" id="calMonth">Junio 2026</div>
+          <button class="cal-arrow" onclick="nextMonth()">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <div class="cal-weekday">Do</div>
+          <div class="cal-weekday">Lu</div>
+          <div class="cal-weekday">Ma</div>
+          <div class="cal-weekday">Mi</div>
+          <div class="cal-weekday">Ju</div>
+          <div class="cal-weekday">Vi</div>
+          <div class="cal-weekday">Sá</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+
+        <!-- Horarios -->
+        <div class="time-section">
+          <div class="time-section-title" id="timeSectionTitle">Seleccioná un día</div>
+          <div class="time-slots" id="timeSlots"></div>
+        </div>
+
+        <!-- Resumen -->
+        <div class="booking-summary" id="bookingSummary" style="display:none">
+          <div class="summary-item">
+            <span class="summary-label">Servicio</span>
+            <span class="summary-value" id="sumService">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Fecha</span>
+            <span class="summary-value highlight" id="sumDate">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Horario</span>
+            <span class="summary-value highlight" id="sumTime">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Duración</span>
+            <span class="summary-value" id="sumDuration">—</span>
+          </div>
+        </div>
+
+        <div class="booking-confirm-btn">
+          <a id="waBookingBtn" href="https://wa.me/5492964412687?text=Hola%2C%20quiero%20reservar%20un%20turno%20para%20Extensiones%20de%20pesta%C3%B1as" target="_blank" class="btn-primary">
+            Confirmar por WhatsApp →
+          </a>
+          <div class="booking-note-inline">
+            El turno se confirma con seña.<br>
+            Respondemos en menos de 1 hora.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios" id="testimonios">
+  <div class="section-bg-img">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1779832334/IMG_6910_nzya7a.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="section-bg-overlay"></div>
+  <div class="section-inner-z">
+  <div style="text-align:center;max-width:600px;margin:0 auto 4rem" class="reveal">
+    <span class="section-label">Testimonios reales</span>
+    <h2 class="section-title">Lo que dicen<br><em>nuestras alumnas</em></h2>
+    <div class="divider" style="margin:1.5rem auto;"></div>
+  </div>
+  <div class="testimonios-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testi-text">"Hice el curso inicial sin ninguna experiencia previa y salí el primer día sintiendo que podía atender clientas. La forma en que Romina explica es clara, paciente y muy detallada."</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author"><strong>Valentina R.</strong>Alumna · Extensión pelo a pelo</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testi-text">"Ya tenía experiencia en pestañas pero el Máster Lash fue un antes y un después. Los temas de marketing me ayudaron a triplicar mi agenda en dos meses."</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author"><strong>Sofía M.</strong>Alumna · Máster Lash Carrera</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testi-text">"El Lash Lifting fue increíble. La práctica con modelo real fue fundamental para ganar confianza. Salí con ganas de seguir aprendiendo con Romina."</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author"><strong>Camila A.</strong>Alumna · Lash Lifting Profesional</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="position:relative;overflow:hidden;">
+  <div class="section-bg-img">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1779832429/IMG_6911_lx8yyf.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="section-bg-overlay"></div>
+  <div class="section-inner-z">
+  <div class="faq-inner">
+    <div style="text-align:center;margin-bottom:4rem" class="reveal">
+      <span class="section-label">Preguntas frecuentes</span>
+      <h2 class="section-title">Todo lo que<br>necesitás <em>saber</em></h2>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Necesito tener experiencia previa para inscribirme?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">No es necesario tener ninguna experiencia previa. El curso inicial de extensión de pestañas está diseñado desde cero para personas que quieren iniciarse en el mundo lash. Vamos paso a paso, con práctica guiada y acompañamiento constante.</div>
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Los materiales están incluidos en el precio del curso?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Sí. Todos los materiales necesarios para la capacitación están incluidos en el precio. No tenés que comprar nada por separado. Además recibís el manual del curso para llevarte a casa.</div>
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Entregan certificado al finalizar?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Sí. Todos los cursos incluyen certificación oficial. La credencial avala tu formación y te da respaldo profesional para trabajar de manera independiente y proyectar confianza a tus clientas.</div>
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Cómo reservo mi lugar en el curso?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">El proceso es muy sencillo: elegís el curso, escribís por WhatsApp, coordinamos el pago de la seña y te confirmamos fecha y horario. Todo en un mismo hilo de mensajes.</div>
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Cuántos cupos hay por curso?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Los cursos son de cupos muy limitados para garantizar atención personalizada y que cada alumna pueda practicar en el tiempo necesario. Recomendamos reservar con anticipación porque se llenan rápido.</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <span class="section-label reveal">El momento es ahora</span>
+  <h2 class="reveal">Tu carrera en belleza<br><em>puede empezar hoy</em></h2>
+  <p class="reveal">No postergues lo que puede cambiar tu vida. Hay cupos disponibles, hay formación real y hay una educadora que quiere verte crecer.</p>
+  <div class="cta-final-btns reveal">
+    <a href="https://wa.me/5492964412687?text=Hola%20Romina%2C%20quiero%20inscribirme%20en%20una%20capacitaci%C3%B3n" target="_blank" class="btn-primary">Inscribirme ahora</a>
+    <a href="#turnos" class="btn-outline">Reservar un turno</a>
+    <a href="https://wa.me/5492964412687?text=Hola%20Romina%2C%20me%20gustar%C3%ADa%20hablar%20con%20vos" target="_blank" class="btn-gold">Hablar por WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <span>Romina Marcos</span>
+    <span>Academia Lash &amp; Brows · Río Grande, TDF</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#about">Sobre Romina</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#turnos">Turnos</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+  </ul>
+  <a href="https://www.instagram.com/rominamarcos_academia" target="_blank" class="ig-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    @rominamarcos_academia
+  </a>
+  <div class="footer-copy">© 2024 Romina Marcos Academia · Río Grande, Tierra del Fuego</div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5492964412687?text=Hola%20Romina%2C%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n" target="_blank" class="wa-float" title="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// FAQ
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── BOOKING CALENDAR ──
+let currentService = 'Extensiones de pestañas';
+let currentDuration = '120 min';
+let currentYear = 2026;
+let currentMonth = 5; // June = 5 (0-indexed)
+let selectedDay = null;
+let selectedTime = null;
+
+const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const availableDays = [1, 2, 4, 5, 6, 8, 9, 11, 12, 15, 16, 18, 19, 22, 23, 25, 26, 29, 30];
+const timesByDay = {
+  1: ['10:00','11:00','14:00','16:00'],
+  2: ['09:00','11:00','15:00'],
+  4: ['10:00','14:00','17:00'],
+  5: ['09:00','11:00','16:00'],
+  6: ['10:00','12:00'],
+  8: ['10:00','11:00','14:00'],
+  9: ['09:00','15:00','17:00'],
+  11: ['10:00','14:00'],
+  12: ['09:00','11:00','16:00'],
+  15: ['10:00','11:00','14:00','17:00'],
+  16: ['09:00','15:00'],
+  18: ['10:00','14:00','16:00'],
+  19: ['09:00','11:00'],
+  22: ['10:00','12:00','14:00'],
+  23: ['09:00','16:00'],
+  25: ['10:00','11:00','14:00'],
+  26: ['09:00','15:00','17:00'],
+  29: ['10:00','14:00'],
+  30: ['09:00','11:00','16:00']
+};
+const busySlots = { 2: ['11:00'], 8: ['14:00'], 15: ['11:00'], 22: ['12:00'] };
+
+function renderCalendar() {
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const today = new Date();
+
+  document.getElementById('calMonth').textContent = monthNames[currentMonth] + ' ' + currentYear;
+  const container = document.getElementById('calDays');
+  container.innerHTML = '';
+
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'cal-day empty';
+    container.appendChild(empty);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const div = document.createElement('div');
+    const date = new Date(currentYear, currentMonth, d);
+    const isToday = today.getDate() === d && today.getMonth() === currentMonth && today.getFullYear() === currentYear;
+    const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const isAvail = availableDays.includes(d);
+
+    div.className = 'cal-day';
+    div.textContent = d;
+    if (isPast) div.classList.add('disabled');
+    else if (isToday) div.classList.add('today', 'available');
+    else if (isAvail) div.classList.add('available');
+    else div.classList.add('disabled');
+
+    if (d === selectedDay) div.classList.add('selected');
+
+    if (!isPast && (isAvail || isToday)) {
+      div.onclick = () => selectDay(d, div);
+    }
+    container.appendChild(div);
+  }
+}
+
+function selectDay(day, el) {
+  document.querySelectorAll('.cal-day.selected').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedDay = day;
+  selectedTime = null;
+  renderTimeSlots(day);
+  updateSummary();
+}
+
+function renderTimeSlots(day) {
+  const slots = timesByDay[day] || ['10:00','11:00','14:00','16:00'];
+  const busy = busySlots[day] || [];
+  const container = document.getElementById('timeSlots');
+  const title = document.getElementById('timeSectionTitle');
+  const dayNames = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const date = new Date(currentYear, currentMonth, day);
+  title.textContent = dayNames[date.getDay()] + ' ' + day + ' de ' + monthNames[currentMonth];
+  container.innerHTML = '';
+
+  slots.forEach(t => {
+    const btn = document.createElement('button');
+    btn.className = 'time-slot' + (busy.includes(t) ? ' busy' : '');
+    btn.textContent = t;
+    btn.disabled = busy.includes(t);
+    btn.onclick = () => {
+      document.querySelectorAll('.time-slot.selected').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedTime = t;
+      updateSummary();
+      updateWALink();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function updateSummary() {
+  const summary = document.getElementById('bookingSummary');
+  if (selectedDay || selectedTime) {
+    summary.style.display = 'flex';
+    const dayNames = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const date = selectedDay ? new Date(currentYear, currentMonth, selectedDay) : null;
+    document.getElementById('sumService').textContent = currentService;
+    document.getElementById('sumDate').textContent = date ? dayNames[date.getDay()] + ' ' + selectedDay + ' de ' + monthNames[currentMonth] : '—';
+    document.getElementById('sumTime').textContent = selectedTime || '—';
+    document.getElementById('sumDuration').textContent = currentDuration;
+  }
+}
+
+function updateWALink() {
+  if (!selectedDay || !selectedTime) return;
+  const dayNames = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const date = new Date(currentYear, currentMonth, selectedDay);
+  const dateStr = dayNames[date.getDay()] + ' ' + selectedDay + ' de ' + monthNames[currentMonth];
+  const msg = `Hola Romina, quiero reservar un turno para ${currentService} el ${dateStr} a las ${selectedTime} hs. ¿Tenés disponible?`;
+  document.getElementById('waBookingBtn').href = 'https://wa.me/5492964412687?text=' + encodeURIComponent(msg);
+}
+
+function prevMonth() {
+  if (currentMonth === 0) { currentMonth = 11; currentYear--; }
+  else currentMonth--;
+  selectedDay = null; selectedTime = null;
+  renderCalendar();
+  document.getElementById('timeSlots').innerHTML = '';
+  document.getElementById('timeSectionTitle').textContent = 'Seleccioná un día';
+  document.getElementById('bookingSummary').style.display = 'none';
+}
+
+function nextMonth() {
+  if (currentMonth === 11) { currentMonth = 0; currentYear++; }
+  else currentMonth++;
+  selectedDay = null; selectedTime = null;
+  renderCalendar();
+  document.getElementById('timeSlots').innerHTML = '';
+  document.getElementById('timeSectionTitle').textContent = 'Seleccioná un día';
+  document.getElementById('bookingSummary').style.display = 'none';
+}
+
+function selectService(el, name, duration) {
+  document.querySelectorAll('.service-option').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  currentService = name;
+  currentDuration = duration;
+  document.getElementById('panelServiceName').textContent = name;
+  document.getElementById('panelDuration').textContent = duration;
+  const msg = encodeURIComponent('Hola, quiero reservar un turno para ' + name);
+  document.getElementById('waBookingBtn').href = 'https://wa.me/5492964412687?text=' + msg;
+  if (selectedDay && selectedTime) { updateSummary(); updateWALink(); }
+}
+
+// Mobile menu
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  if(links.style.display === 'flex') {
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '100%';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'rgba(8,8,8,0.98)';
+    links.style.padding = '1.5rem 2rem';
+    links.style.borderBottom = '1px solid rgba(201,169,110,0.2)';
+    links.style.gap = '1.5rem';
+  }
+}
+
+// Init
+renderCalendar();
+</script>
+</body>
+</html>
